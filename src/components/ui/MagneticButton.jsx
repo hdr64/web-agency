@@ -1,55 +1,38 @@
-import { useRef } from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
-import usePrefersReducedMotion from "../../hooks/usePrefersReducedMotion.js";
-import clsx from "clsx";
+import React, { useRef, useState } from 'react'
+import { motion } from 'framer-motion'
+import clsx from 'clsx'
 
-/**
- * Wraps any button/link content and nudges it toward the pointer while
- * the cursor is inside its bounds, snapping back on leave. Strength is
- * tunable per-instance via the `pull` prop (px of max travel).
- */
-export default function MagneticButton({
-  as: Tag = "button",
-  children,
-  className,
-  pull = 18,
-  ...props
-}) {
-  const ref = useRef(null);
-  const reducedMotion = usePrefersReducedMotion();
+export default function MagneticButton({ children, variant = 'primary', className = '', ...props }) {
+  const ref = useRef(null)
+  const [position, setPosition] = useState({ x: 0, y: 0 })
 
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 200, damping: 15, mass: 0.4 });
-  const springY = useSpring(y, { stiffness: 200, damping: 15, mass: 0.4 });
-
-  function handleMouseMove(e) {
-    if (reducedMotion || !ref.current) return;
-    const bounds = ref.current.getBoundingClientRect();
-    const relX = e.clientX - (bounds.left + bounds.width / 2);
-    const relY = e.clientY - (bounds.top + bounds.height / 2);
-    x.set((relX / (bounds.width / 2)) * pull);
-    y.set((relY / (bounds.height / 2)) * pull);
+  const handleMouse = (e) => {
+    const { clientX, clientY } = e
+    const { width, height, left, top } = ref.current.getBoundingClientRect()
+    const x = clientX - (left + width / 2)
+    const y = clientY - (top + height / 2)
+    setPosition({ x: x * 0.3, y: y * 0.3 })
   }
 
-  function handleMouseLeave() {
-    x.set(0);
-    y.set(0);
-  }
+  const reset = () => setPosition({ x: 0, y: 0 })
 
-  const MotionTag = motion(Tag);
+  const baseClasses = 'relative inline-flex items-center justify-center px-8 py-4 rounded-full font-display font-bold text-lg transition-colors duration-300'
+  const variantClasses = {
+    primary: 'bg-amber text-ink-950 hover:bg-bone',
+    ghost: 'bg-transparent text-bone border border-ink-700 hover:border-amber hover:text-amber'
+  }
 
   return (
-    <MotionTag
+    <motion.button
       ref={ref}
-      data-cursor="hover"
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{ x: springX, y: springY }}
-      className={clsx("relative inline-flex items-center justify-center", className)}
+      onMouseMove={handleMouse}
+      onMouseLeave={reset}
+      animate={{ x: position.x, y: position.y }}
+      transition={{ type: 'spring', stiffness: 150, damping: 15, mass: 0.1 }}
+      className={clsx(baseClasses, variantClasses[variant], className)}
       {...props}
     >
       {children}
-    </MotionTag>
-  );
+    </motion.button>
+  )
 }

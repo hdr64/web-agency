@@ -1,20 +1,17 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState } from 'react'
 
-/**
- * Tracks the `prefers-reduced-motion` media query so ambient/scroll
- * animations can be disabled for users who've asked for less motion.
- */
 export default function usePrefersReducedMotion() {
-  const [reduced, setReduced] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
 
   useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduced(query.matches);
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+    setPrefersReducedMotion(mediaQuery.matches)
 
-    const handler = (event) => setReduced(event.matches);
-    query.addEventListener("change", handler);
-    return () => query.removeEventListener("change", handler);
-  }, []);
+    const onChange = () => setPrefersReducedMotion(mediaQuery.matches)
+    mediaQuery.addEventListener('change', onChange)
 
-  return reduced;
+    return () => mediaQuery.removeEventListener('change', onChange)
+  }, [])
+
+  return prefersReducedMotion
 }

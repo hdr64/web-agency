@@ -2,135 +2,91 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ------------------------------------------------------------------ */
-/* Base                                                                 */
-/* ------------------------------------------------------------------ */
+:root {
+  color-scheme: dark;
+}
 
-@layer base {
-  * {
-    @apply border-line;
-  }
+html, body {
+  background-color: #08070A;
+  overflow-x: hidden;
+}
 
-  html {
-    background-color: theme("colors.ink.950");
-  }
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #08070A;
+}
+::-webkit-scrollbar-thumb {
+  background: #1C1B22;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FF8A3D;
+}
 
-  ::selection {
-    background: theme("colors.amber.DEFAULT");
-    color: theme("colors.ink.950");
-  }
+/* Liquid Chrome Text Effect */
+.text-liquid {
+  background: linear-gradient(110deg, #F3EFE9 20%, #FF8A3D 40%, #5B4CFF 60%, #F3EFE9 80%);
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 8s linear infinite;
+}
 
-  /* Slim, on-brand scrollbar instead of the browser default */
-  ::-webkit-scrollbar {
-    width: 10px;
-  }
-  ::-webkit-scrollbar-track {
-    background: theme("colors.ink.950");
-  }
-  ::-webkit-scrollbar-thumb {
-    background: theme("colors.ink.700");
-    border-radius: 999px;
-    border: 2px solid theme("colors.ink.950");
-  }
-
-  /* Visible, on-brand keyboard focus — never suppressed */
-  :focus-visible {
-    outline: 2px solid theme("colors.amber.DEFAULT");
-    outline-offset: 3px;
-    border-radius: 2px;
-  }
-
-  /* Lenis attaches this class to <html>; keep native smooth-scroll off
-     so it never fights the JS-driven scroll. */
-  html.lenis {
-    height: auto;
-  }
-  html.lenis.lenis-smooth {
-    scroll-behavior: auto !important;
+@keyframes shine {
+  to {
+    background-position: 200% center;
   }
 }
 
-/* ------------------------------------------------------------------ */
-/* Studio utilities                                                     */
-/* ------------------------------------------------------------------ */
-
-@layer utilities {
-  /* Glass panel used across bento tiles, nav, and cards */
-  .glass {
-    background: linear-gradient(180deg, rgba(243, 239, 233, 0.055), rgba(243, 239, 233, 0.02));
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid theme("colors.line");
-  }
-
-  /* Fine film-grain overlay for atmosphere, sits above the background */
-  .grain-overlay {
-    background-image: theme("backgroundImage.grain");
-    background-size: 200px 200px;
-    mix-blend-mode: overlay;
-    opacity: 0.35;
-  }
-
-  /* Signature: liquid-chrome / molten headline treatment.
-     A slow-drifting metallic gradient clipped to text. */
-  .text-liquid {
-    background-image: linear-gradient(
-      100deg,
-      #efe9df 15%,
-      #ffd9b3 38%,
-      #efe9df 52%,
-      #b9aeff 68%,
-      #efe9df 85%
-    );
-    background-size: 250% 100%;
-    background-position: 0% 50%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: liquid-sheen 9s ease-in-out infinite;
-  }
-
-  @keyframes liquid-sheen {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-  }
-
-  .text-balance {
-    text-wrap: balance;
-  }
-
-  /* Hairline section divider, warm-tinted rather than flat grey */
-  .divider {
-    background: linear-gradient(90deg, transparent, theme("colors.line") 20%, theme("colors.line") 80%, transparent);
-    height: 1px;
-  }
-
-  .mask-fade-b {
-    mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
-  }
+/* Grain Texture Overlay */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
 
-/* ------------------------------------------------------------------ */
-/* Custom cursor                                                        */
-/* ------------------------------------------------------------------ */
-
-@media (pointer: fine) {
-  .cursor-none-fine {
-    cursor: none;
-  }
+/* Glass Morphism Utility */
+.glass {
+  background: rgba(14, 13, 18, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(243, 239, 233, 0.05);
 }
 
-/* ------------------------------------------------------------------ */
-/* Motion accessibility                                                 */
-/* ------------------------------------------------------------------ */
+/* Focus Visible Ring */
+:focus-visible {
+  outline: 2px solid #FF8A3D;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Screen Reader Only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Hide custom cursor on touch devices */
+@media (hover: none) and (pointer: coarse) {
+  .cursor-hidden {
+    display: none !important;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+    transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
 }

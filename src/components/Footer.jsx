@@ -1,83 +1,70 @@
-import { ArrowUp, ArrowUpRight } from "lucide-react";
-import MagneticButton from "./ui/MagneticButton.jsx";
-import RevealOnScroll from "./ui/RevealOnScroll.jsx";
-
-const SOCIALS = [
-  { label: "Instagram", href: "https://instagram.com" },
-  { label: "LinkedIn", href: "https://linkedin.com" },
-  { label: "X / Twitter", href: "https://x.com" },
-  { label: "Dribbble", href: "https://dribbble.com" },
-];
+import { motion } from 'framer-motion'
+import { footerContent } from '../data/content'
 
 export default function Footer() {
   return (
-    <footer id="contact" className="relative overflow-hidden bg-ink-950 px-6 pt-32 md:px-10 md:pt-44">
-      {/* Faint reprise of the hero's ambient glow — bookends the page */}
-      <div aria-hidden="true" className="absolute left-1/2 top-0 h-96 w-[60rem] -translate-x-1/2 rounded-full bg-indigo/10 blur-[160px]" />
-
-      <div className="relative mx-auto max-w-7xl">
-        <RevealOnScroll className="flex items-center gap-3 font-mono text-[13px] uppercase tracking-widest text-fog">
-          <span className="h-px w-8 bg-fog/60" />
-          Let's Work Together
-        </RevealOnScroll>
-
-        <RevealOnScroll delay={0.1}>
-          <MagneticButton as="a" href="mailto:hello@novaform.studio" pull={26} className="mt-6 block">
-            <h2 className="font-display text-display-1 font-semibold text-balance text-liquid">
-              Let's Talk.
-            </h2>
-          </MagneticButton>
-        </RevealOnScroll>
-
-        <RevealOnScroll
-          delay={0.2}
-          className="mt-4 flex flex-col justify-between gap-10 border-t border-line pt-10 md:flex-row"
+    <footer id="contact" className="relative min-h-screen flex flex-col justify-center items-center px-6 py-32 bg-ink-950 overflow-hidden">
+      <div className="max-w-6xl mx-auto text-center w-full">
+        <motion.span 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="font-mono text-amber text-sm uppercase tracking-[0.2em] block mb-6"
         >
-          <div>
-            <p className="max-w-xs font-body text-fog">
-              Tell us about the project, the timeline, and the budget — we reply within one business day.
-            </p>
-            <a
-              href="mailto:hello@novaform.studio"
-              data-cursor="hover"
-              className="mt-6 inline-flex items-center gap-2 font-mono text-sm text-bone underline decoration-line underline-offset-8 hover:decoration-amber"
-            >
-              hello@novaform.studio
-              <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
-            </a>
-          </div>
+          تواصل معنا
+        </motion.span>
+        
+        <motion.h2 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1, delay: 0.2 }}
+          className="font-display text-5xl md:text-8xl font-bold leading-none text-bone"
+        >
+          {footerContent.title} <span className="text-liquid">{footerContent.titleAccent}</span>
+        </motion.h2>
 
-          <div className="flex flex-col gap-3">
-            <span className="font-mono text-[11px] uppercase tracking-widest text-fog">Follow</span>
-            {SOCIALS.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noreferrer"
-                data-cursor="hover"
-                className="font-mono text-sm uppercase tracking-widest text-fog transition-colors hover:text-bone"
-              >
-                {social.label}
-              </a>
-            ))}
-          </div>
-        </RevealOnScroll>
-
-        <div className="mt-16 flex flex-col-reverse items-center justify-between gap-6 border-t border-line py-8 md:flex-row">
-          <p className="font-mono text-[12px] text-fog">© 2026 Novaform Studio. All rights reserved.</p>
-
-          <MagneticButton
-            as="a"
-            href="#top"
-            pull={12}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-bone"
-            aria-label="Back to top"
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+          className="mt-12"
+        >
+          <a 
+            href={`mailto:${footerContent.email}`} 
+            className="text-2xl md:text-3xl text-fog hover:text-amber transition-colors border-b border-ink-700 hover:border-amber pb-2"
           >
-            <ArrowUp className="h-4 w-4" strokeWidth={1.75} />
-          </MagneticButton>
+            {footerContent.email}
+          </a>
+        </motion.div>
+
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.6 }}
+          className="flex flex-wrap justify-center gap-6 mt-16"
+        >
+          {footerContent.socials.map((social) => (
+            <a 
+              key={social.label} 
+              href={social.href}
+              className="text-bone hover:text-amber transition-colors font-mono text-sm tracking-wider"
+            >
+              {social.label}
+            </a>
+          ))}
+        </motion.div>
+      </div>
+
+      <div className="absolute bottom-8 left-0 right-0 px-6">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-fog text-xs font-mono opacity-50">
+          <p>© {new Date().getFullYear()} نوفافورم. جميع الحقوق محفوظة.</p>
+          <p>صُنع بشغف في الشرق الأوسط</p>
         </div>
       </div>
     </footer>
-  );
+  )
 }

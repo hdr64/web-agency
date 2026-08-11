@@ -1,63 +1,78 @@
+export const navLinks = [
+  { label: "من نحن", href: "#about" },
+  { label: "خدماتنا", href: "#services" },
+  { label: "أعمالنا", href: "#work" },
+  { label: "تواصل", href: "#contact" },
+];
+
+export const heroContent = {
+  eyebrow: "استوديو تصميم رقمي",
+  title: "نصمم تجارب",
+  titleAccent: "استثنائية", 
+  subtitle: "نبني واجهات، علامات تجارية، وتجارب ويب ثلاثية الأبعاد للشركات الطموحة التي تتحدى الواقع.",
+  cta: "ابدأ مشروعك",
+  secondaryCta: "استكشف أعمالنا",
+};
+
+export const aboutContent = {
+  eyebrow: "من نحن",
+  title: "نؤمن بأن التصميم ليس مجرد شكل، بل هو تجربة متكاملة تأسر الحواس وتروي قصة لا تُنسى.",
+  paragraph: "في نوفافورم، نمزج بين الفن والتكنولوجيا لخلق حضور رقمي لا يُنسى. نأخذ أفكارك من المفهوم إلى التنفيذ بدقة عالية وشغف لا ينضب، لضمان أن كل تفصيل يحمل قيمة وغاية."
+};
+
 export const services = [
   {
-    id: "uiux",
-    title: "UI/UX Design",
-    description:
-      "Interfaces engineered around how people actually move through a product — mapped, tested, then made beautiful.",
-    tag: "Discipline",
-    size: "lg",
+    title: "تصميم الواجهات (UI/UX)",
+    description: "نصمم واجهات استخدام بديهية وجذابة تركز على تحسين تجربة المستخدم وزيادة التفاعل.",
+    className: "md:col-span-2 md:row-span-2",
   },
   {
-    id: "webgl",
-    title: "WebGL & 3D",
-    description: "Real-time scenes and shader work that turn a browser tab into a destination.",
-    tag: "Discipline",
-    size: "sm",
+    title: "الهوية البصرية",
+    description: "نبني هويات بصرية تعكس قيم علامتك التجارية وتترك أثراً عميقاً.",
+    className: "md:col-span-2",
   },
   {
-    id: "ecommerce",
-    title: "E-Commerce",
-    description: "Storefronts engineered to convert, built on platforms your team can actually run.",
-    tag: "Discipline",
-    size: "sm",
+    title: "تطوير الويب",
+    description: "نطور مواقع وتطبيقات ويب سريعة، آمنة، وقابلة للتوسع.",
+    className: "md:col-span-2",
   },
   {
-    id: "branding",
-    title: "Branding & Identity",
-    description:
-      "Naming, systems and motion languages that hold together across a pitch deck, a product and a billboard.",
-    tag: "Discipline",
-    size: "wide",
+    title: "تجارب ثلاثية الأبعاد",
+    description: "نصنع عوالم افتراضية وتجارب تفاعلية ثلاثية الأبعاد تأسر جمهورك.",
+    className: "md:col-span-4",
+  }
+];
+
+export const works = [
+  {
+    title: "منصة أُفق",
+    category: "تطوير ويب وتجربة تفاعلية",
+    image: "https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=2000&auto=format&fit=crop",
+  },
+  {
+    title: "هوية شركة سديم",
+    category: "علامة تجارية وهوية بصرية",
+    image: "https://images.unsplash.com/photo-1626785774573-4b799315345d?q=80&w=2000&auto=format&fit=crop",
+  },
+  {
+    title: "متجر نجم",
+    category: "تجارة إلكترونية وتصميم واجهات",
+    image: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=2000&auto=format&fit=crop",
+  },
+  {
+    title: "تطبيق مدار",
+    category: "تطبيق جوال وتجربة مستخدم",
+    image: "https://images.unsplash.com/photo-1517292987719-0369a794ec0f?q=80&w=2000&auto=format&fit=crop",
   },
 ];
 
-export const work = [
-  {
-    id: "aether",
-    client: "Aether Robotics",
-    category: "Brand & Web Platform",
-    year: "2026",
-    image: "https://picsum.photos/seed/aether-robotics/1200/1500",
-  },
-  {
-    id: "lumen",
-    client: "Lumen Atlas",
-    category: "E-Commerce Experience",
-    year: "2025",
-    image: "https://picsum.photos/seed/lumen-atlas/1200/1500",
-  },
-  {
-    id: "fjord",
-    client: "Fjord Capital",
-    category: "Digital Identity",
-    year: "2025",
-    image: "https://picsum.photos/seed/fjord-capital/1200/1500",
-  },
-  {
-    id: "kinetic",
-    client: "Kinetic Studio",
-    category: "WebGL Experience",
-    year: "2024",
-    image: "https://picsum.photos/seed/kinetic-studio/1200/1500",
-  },
-];
+export const footerContent = {
+  title: "لنصنع شيئاً",
+  titleAccent: "استثنائياً معاً.",
+  email: "hello@novaform.com",
+  socials: [
+    { label: "تويتر", href: "#" },
+    { label: "إنستغرام", href: "#" },
+    { label: "لينكدإن", href: "#" },
+  ],
+};

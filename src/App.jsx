@@ -1,18 +1,19 @@
-import SmoothScroll from "./components/SmoothScroll.jsx";
-import Cursor from "./components/Cursor.jsx";
-import Navbar from "./components/Navbar.jsx";
-import Hero from "./components/Hero.jsx";
-import About from "./components/About.jsx";
-import Services from "./components/Services.jsx";
-import Work from "./components/Work.jsx";
-import Footer from "./components/Footer.jsx";
+import React from 'react'
+import SmoothScroll from './components/SmoothScroll'
+import Cursor from './components/Cursor'
+import Navbar from './components/Navbar'
+import Hero from './components/Hero'
+import About from './components/About'
+import Services from './components/Services'
+import Work from './components/Work'
+import Footer from './components/Footer'
 
 export default function App() {
   return (
     <SmoothScroll>
       <Cursor />
       <Navbar />
-      <main className="relative bg-ink-950">
+      <main className="relative z-10">
         <Hero />
         <About />
         <Services />
@@ -20,5 +21,5 @@ export default function App() {
       </main>
       <Footer />
     </SmoothScroll>
-  );
+  )
 }

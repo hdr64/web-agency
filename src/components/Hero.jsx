@@ -1,105 +1,85 @@
-import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
-import TextReveal from "./ui/TextReveal.jsx";
-import MagneticButton from "./ui/MagneticButton.jsx";
+import { Canvas } from '@react-three/fiber'
+import { Float, MeshDistortMaterial, Environment } from '@react-three/drei'
+import { motion } from 'framer-motion'
+import { heroContent } from '../data/content'
+import MagneticButton from './ui/MagneticButton'
 
 export default function Hero() {
   return (
-    <section id="top" className="relative flex min-h-[100svh] flex-col overflow-hidden bg-ink-950">
-      {/* ---------------------------------------------------------------
-          Reserved for the WebGL/3D scene (e.g. React Three Fiber <Canvas>).
-          Everything inside is a static placeholder so the hero still
-          reads as finished before the 3D layer is wired in — replace the
-          contents of this div, keep the id and absolute-inset positioning.
-      ---------------------------------------------------------------- */}
+    <section className="relative min-h-screen w-full flex items-center justify-center overflow-hidden">
+      
+      {/* Three.js Background */}
       <div id="canvas-container" className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-ink-950" />
-        <motion.div
-          aria-hidden="true"
-          className="absolute -left-24 top-1/4 h-[32rem] w-[32rem] rounded-full bg-amber/25 blur-[140px] animate-drift"
-        />
-        <motion.div
-          aria-hidden="true"
-          className="absolute -right-32 bottom-0 h-[36rem] w-[36rem] rounded-full bg-indigo/25 blur-[150px] animate-drift-slow"
-        />
-        <div className="absolute inset-0 grain-overlay" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-transparent to-ink-950/40" />
+        <Canvas camera={{ position: [0, 0, 8], fov: 45 }}>
+          <ambientLight intensity={0.5} />
+          <directionalLight position={[10, 10, 5]} intensity={1.5} color="#FF8A3D" />
+          <directionalLight position={[-10, -10, -5]} intensity={0.5} color="#5B4CFF" />
+          
+          <Float speed={2} rotationIntensity={1.5} floatIntensity={2.5}>
+            <mesh scale={2.5}>
+              <icosahedronGeometry args={[1, 4]} />
+              <MeshDistortMaterial 
+                color="#0E0D12" 
+                roughness={0.1} 
+                metalness={0.8} 
+                distort={0.4} 
+                speed={2} 
+              />
+            </mesh>
+          </Float>
+          
+          <Environment preset="night" />
+        </Canvas>
       </div>
 
-      <div className="relative z-10 flex flex-1 flex-col justify-between px-6 pb-10 pt-32 md:px-10 md:pb-12 md:pt-40">
-        <div>
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="mb-8 flex items-center gap-2.5 font-mono text-[13px] uppercase tracking-widest text-fog"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-amber" />
-            </span>
-            Onboarding new clients — Q1 2027
-          </motion.div>
+      {/* Overlay to darken canvas slightly for text readability */}
+      <div className="absolute inset-0 bg-gradient-to-b from-ink-950/50 via-transparent to-ink-950 z-[1]"></div>
 
-          <h1 className="max-w-5xl font-display text-display-1 font-semibold text-balance text-bone">
-            <TextReveal as="span" className="block" text="We Build" />
-            <TextReveal as="span" className="text-liquid block" text="Digital Realities" delay={0.3} />
-          </h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-8 max-w-md font-body text-lg leading-relaxed text-fog md:text-xl"
-          >
-            A design and engineering studio for brands who'd rather stand out than fit in — interfaces,
-            identities and 3D web experiences, built to last past the trend that inspired them.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.05, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-12 flex flex-wrap items-center gap-8"
-          >
-            <MagneticButton
-              as="a"
-              href="#work"
-              className="group gap-3 rounded-full bg-bone px-7 py-4 font-mono text-[13px] uppercase tracking-widest text-ink-950"
-            >
-              View Our Work
-              <ArrowUpRight
-                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                strokeWidth={1.75}
-              />
-            </MagneticButton>
-
-            <a
-              href="#contact"
-              data-cursor="hover"
-              className="font-mono text-[13px] uppercase tracking-widest text-fog underline decoration-line underline-offset-8 transition-colors hover:text-bone"
-            >
-              Start a project
-            </a>
-          </motion.div>
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 1.4 }}
-          className="mt-16 flex items-center justify-between border-t border-line pt-6"
+      {/* Content */}
+      <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
+        <motion.span 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="font-mono text-amber uppercase tracking-[0.2em] text-sm mb-6 block"
         >
-          <span className="font-mono text-[11px] uppercase tracking-widest text-fog">Scroll to explore</span>
-          <div className="relative h-10 w-px overflow-hidden bg-line">
-            <motion.div
-              className="absolute inset-x-0 h-1/2 bg-bone"
-              animate={{ y: ["-100%", "200%"] }}
-              transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-            />
-          </div>
+          {heroContent.eyebrow}
+        </motion.span>
+        
+        <motion.h1 
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.2 }}
+          className="font-display text-6xl md:text-8xl font-bold leading-tight text-bone"
+        >
+          {heroContent.title} <span className="text-liquid">{heroContent.titleAccent}</span>
+        </motion.h1>
+
+        <motion.p 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+          className="text-fog max-w-xl mx-auto mt-8 text-lg md:text-xl"
+        >
+          {heroContent.subtitle}
+        </motion.p>
+
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.6 }}
+          className="flex flex-wrap items-center justify-center gap-4 mt-10"
+        >
+          <MagneticButton variant="primary">
+            {heroContent.cta}
+          </MagneticButton>
+          <MagneticButton variant="ghost">
+            {heroContent.secondaryCta}
+          </MagneticButton>
         </motion.div>
       </div>
+      
+      <div className="grain absolute inset-0 pointer-events-none z-20 opacity-10"></div>
     </section>
-  );
+  )
 }

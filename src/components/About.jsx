@@ -1,76 +1,55 @@
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import RevealOnScroll from "./ui/RevealOnScroll.jsx";
-
-const MANIFESTO =
-  "We don't believe in decoration for its own sake. Every pixel, transition and line of copy on this page was considered, discarded, and considered again — because the way a product feels to use is the product. We're a small team of designers and engineers who'd rather spend three weeks getting one interaction right than three days shipping ten mediocre ones. That's the whole philosophy. Everything else is execution."
-
-const STATS = [
-  { value: "9", label: "Years running" },
-  { value: "120+", label: "Projects shipped" },
-  { value: "14", label: "Specialists on the team" },
-];
-
-function ManifestoWord({ children, progress, range }) {
-  const opacity = useTransform(progress, range, [0.16, 1]);
-  return (
-    <span className="relative mr-[0.28em] inline-block">
-      <span className="absolute inset-0 text-line" aria-hidden="true">
-        {children}
-      </span>
-      <motion.span style={{ opacity }}>{children}</motion.span>
-    </span>
-  );
-}
-
-function ManifestoText({ text }) {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start 0.82", "end 0.5"],
-  });
-  const words = text.split(" ");
-
-  return (
-    <p
-      ref={ref}
-      className="font-display text-display-3 font-medium leading-[1.3] text-balance text-bone"
-    >
-      {words.map((word, i) => {
-        const start = i / words.length;
-        const end = start + 1 / words.length;
-        return (
-          <ManifestoWord key={i} progress={scrollYProgress} range={[start, end]}>
-            {word}
-          </ManifestoWord>
-        );
-      })}
-    </p>
-  );
-}
+import { useRef } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
+import { aboutContent } from '../data/content'
 
 export default function About() {
+  const ref = useRef(null)
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start 0.8", "end 0.2"]
+  })
+
+  const words = aboutContent.title.split(" ")
+
   return (
-    <section id="about" className="relative bg-ink-950 px-6 py-32 md:px-10 md:py-44">
-      <div className="mx-auto max-w-5xl">
-        <RevealOnScroll className="mb-14 flex items-center gap-3 font-mono text-[13px] uppercase tracking-widest text-fog">
-          <span className="h-px w-8 bg-fog/60" />
-          Studio Manifesto
-        </RevealOnScroll>
+    <section id="about" ref={ref} className="relative py-32 px-6 bg-ink-950">
+      <div className="max-w-5xl mx-auto">
+        <motion.span 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="font-mono text-amber text-sm uppercase tracking-[0.2em] block mb-8 text-center"
+        >
+          {aboutContent.eyebrow}
+        </motion.span>
+        
+        <h2 className="font-display text-3xl md:text-5xl font-bold leading-snug text-center text-bone">
+          {words.map((word, i) => {
+            const start = i / words.length
+            const end = start + (1 / words.length)
+            const opacity = useTransform(scrollYProgress, [start, end], [0.15, 1])
+            
+            return (
+              <span key={i} className="relative inline-block mx-2">
+                <motion.span style={{ opacity }}>
+                  {word}
+                </motion.span>
+              </span>
+            )
+          })}
+        </h2>
 
-        <ManifestoText text={MANIFESTO} />
-
-        <div className="mt-20 grid grid-cols-1 gap-10 border-t border-line pt-10 sm:grid-cols-3">
-          {STATS.map((stat, i) => (
-            <RevealOnScroll key={stat.label} delay={i * 0.1}>
-              <div className="font-display text-4xl font-semibold text-bone">{stat.value}</div>
-              <div className="mt-2 font-mono text-[13px] uppercase tracking-widest text-fog">
-                {stat.label}
-              </div>
-            </RevealOnScroll>
-          ))}
-        </div>
+        <motion.p 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+          className="text-fog max-w-2xl mx-auto mt-12 text-lg md:text-xl text-center leading-relaxed"
+        >
+          {aboutContent.paragraph}
+        </motion.p>
       </div>
     </section>
-  );
+  )
 }
