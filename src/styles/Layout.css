@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                 */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  * {
+    @apply border-line;
+  }
+
+  html {
+    background-color: theme("colors.ink.950");
+  }
+
+  ::selection {
+    background: theme("colors.amber.DEFAULT");
+    color: theme("colors.ink.950");
+  }
+
+  /* Slim, on-brand scrollbar instead of the browser default */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: theme("colors.ink.950");
+  }
+  ::-webkit-scrollbar-thumb {
+    background: theme("colors.ink.700");
+    border-radius: 999px;
+    border: 2px solid theme("colors.ink.950");
+  }
+
+  /* Visible, on-brand keyboard focus — never suppressed */
+  :focus-visible {
+    outline: 2px solid theme("colors.amber.DEFAULT");
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Lenis attaches this class to <html>; keep native smooth-scroll off
+     so it never fights the JS-driven scroll. */
+  html.lenis {
+    height: auto;
+  }
+  html.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Studio utilities                                                     */
+/* ------------------------------------------------------------------ */
+
+@layer utilities {
+  /* Glass panel used across bento tiles, nav, and cards */
+  .glass {
+    background: linear-gradient(180deg, rgba(243, 239, 233, 0.055), rgba(243, 239, 233, 0.02));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid theme("colors.line");
+  }
+
+  /* Fine film-grain overlay for atmosphere, sits above the background */
+  .grain-overlay {
+    background-image: theme("backgroundImage.grain");
+    background-size: 200px 200px;
+    mix-blend-mode: overlay;
+    opacity: 0.35;
+  }
+
+  /* Signature: liquid-chrome / molten headline treatment.
+     A slow-drifting metallic gradient clipped to text. */
+  .text-liquid {
+    background-image: linear-gradient(
+      100deg,
+      #efe9df 15%,
+      #ffd9b3 38%,
+      #efe9df 52%,
+      #b9aeff 68%,
+      #efe9df 85%
+    );
+    background-size: 250% 100%;
+    background-position: 0% 50%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: liquid-sheen 9s ease-in-out infinite;
+  }
+
+  @keyframes liquid-sheen {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Hairline section divider, warm-tinted rather than flat grey */
+  .divider {
+    background: linear-gradient(90deg, transparent, theme("colors.line") 20%, theme("colors.line") 80%, transparent);
+    height: 1px;
+  }
+
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Custom cursor                                                        */
+/* ------------------------------------------------------------------ */
+
+@media (pointer: fine) {
+  .cursor-none-fine {
+    cursor: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Motion accessibility                                                 */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
