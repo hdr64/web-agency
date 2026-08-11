@@ -1,5 +1,5 @@
-import { motion } from 'framer-motion'
-import { services } from '../data/content'
+import { motion } from "framer-motion";
+import { services } from "../data/content";
 
 export default function Services() {
   return (
@@ -22,19 +22,33 @@ export default function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: i * 0.1 }}
-              className={`relative group overflow-hidden rounded-2xl border border-ink-700 bg-ink-800 p-6 flex flex-col justify-between transition-colors hover:border-amber/50 ${service.className}`}
+              className={`relative group overflow-hidden rounded-2xl border border-ink-700 ${service.className}`}
             >
-              <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-amber/10 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-              <h3 className="font-display text-2xl font-bold text-bone relative z-10">
-                {service.title}
-              </h3>
-              <p className="text-fog relative z-10 mt-4">
-                {service.description}
-              </p>
+              {/* صورة الخلفية */}
+              <div className="absolute inset-0 w-full h-full">
+                <img 
+                  src={service.image} 
+                  alt={service.title} 
+                  className="w-full h-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110" 
+                />
+              </div>
+
+              {/* التدرج اللوني لإظهار النص */}
+              <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/70 to-transparent transition-opacity duration-500 group-hover:from-ink-950 group-hover:via-ink-950/80"></div>
+
+              {/* المحتوى النصي */}
+              <div className="relative z-10 h-full p-6 md:p-8 flex flex-col justify-end">
+                <h3 className="font-display text-2xl md:text-3xl font-bold text-bone mb-2 transition-transform duration-300 group-hover:-translate-y-1">
+                  {service.title}
+                </h3>
+                <p className="text-fog text-sm md:text-base opacity-80 group-hover:opacity-100 transition-opacity duration-300 max-w-md">
+                  {service.description}
+                </p>
+              </div>
             </motion.div>
           ))}
         </div>
       </div>
     </section>
-  )
+  );
 }
